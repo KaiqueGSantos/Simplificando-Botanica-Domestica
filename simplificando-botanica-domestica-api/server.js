@@ -586,17 +586,17 @@ async function iniciar() {
     horario_leitura: -1,
   });
 
-  criarApp(banco).listen(3000, "0.0.0.0", () => {
-    console.log("API iniciada na porta 3000");
+  criarApp(banco).listen(3001, "0.0.0.0", () => {
+    console.log("API iniciada na porta 3001");
   });
 }
 
 if (require.main === module) {
   iniciar().catch(erro => {
-    console.error(
-      "Falha ao iniciar:",
-      erro.name === "Error" ? erro.message : erro.name
-    );
+    //console.error(
+      //"Falha ao iniciar:",
+      //erro.name === "Error" ? erro.message : erro.name);
+      console.error("Falha ao iniciar:", erro);
     process.exitCode = 1;
   });
 }
