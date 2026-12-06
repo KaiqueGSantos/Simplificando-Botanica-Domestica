@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap');
 
+/* Paleta única dos sensores */
+:root {
+  --cor-temperatura: #087e76;
+  --cor-umidade-ar: #21a98e;
+  --cor-luz: #f4c518;
+  --cor-umidade-solo: #8bd91b;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -46,12 +54,10 @@ input {
 
 .plant-card {
   min-height: 480px;
-
   background-image: url("assets/Fundo planta.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   position: relative;
   overflow: hidden;
   padding: 15px;
@@ -84,8 +90,8 @@ input {
 }
 
 .plant-illustration {
-  width: 253px; 
-  height: 308px; 
+  width: 253px;
+  height: 308px;
   object-fit: contain;
   filter:
     drop-shadow(4px 7px 0 white)
@@ -153,13 +159,45 @@ input {
 }
 
 /* =========================
-   SENSOR
+   SENSOR / DADOS ATUAIS
 ========================= */
+
+.period-buttons {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.period-button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5ce;
+  background: #ffffff;
+  color: #355344;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: 0.2s ease;
+}
+
+.period-button.active {
+  background: #397b5b;
+  color: #ffffff;
+  border-color: #397b5b;
+}
+
+.period-button:hover {
+  filter: brightness(0.95);
+}
 
 .current-data {
   background: #eeece5;
   padding: 8px;
 }
+
 .nota-verde {
   color: #16864b;
 }
@@ -178,15 +216,29 @@ input {
   height: 185px;
   background: #efede6;
   border: 1px solid #c9c7bf;
-  border-left: 10px solid #25b79d;
+  border-left: 10px solid var(--cor-temperatura);
   border-radius: 8px;
   padding: 20px;
   position: relative;
   box-shadow: 0 2px 5px #0001;
 }
 
+/* Cada card usa a mesma cor da série correspondente no gráfico.
+   As classes correspondem à propriedade sensor.color no App.jsx. */
+.sensor-card.teal:nth-child(1) {
+  border-left-color: var(--cor-temperatura);
+}
+
+.sensor-card.teal:nth-child(2) {
+  border-left-color: var(--cor-umidade-ar);
+}
+
 .sensor-card.lime {
-  border-left-color: #8bd91b;
+  border-left-color: var(--cor-luz);
+}
+
+.sensor-card.teal:nth-child(4) {
+  border-left-color: var(--cor-umidade-solo);
 }
 
 .sensor-header {
@@ -195,12 +247,24 @@ input {
   gap: 15px;
 }
 
-.sensor-header svg {
-  color: #087e76;
+.sensor-card:nth-child(1) .sensor-header svg,
+.sensor-card:nth-child(1) .sensor-bottom svg {
+  color: var(--cor-temperatura);
 }
 
-.sensor-card.lime .sensor-header svg {
-  color: #e8bd12;
+.sensor-card:nth-child(2) .sensor-header svg,
+.sensor-card:nth-child(2) .sensor-bottom svg {
+  color: var(--cor-umidade-ar);
+}
+
+.sensor-card:nth-child(3) .sensor-header svg,
+.sensor-card:nth-child(3) .sensor-bottom svg {
+  color: var(--cor-luz);
+}
+
+.sensor-card:nth-child(4) .sensor-header svg,
+.sensor-card:nth-child(4) .sensor-bottom svg {
+  color: var(--cor-umidade-solo);
 }
 
 .sensor-header span {
@@ -232,16 +296,24 @@ input {
 
 .bar {
   flex: 1;
-  background: #36c09f;
+  background: var(--cor-temperatura);
   min-height: 5px;
 }
 
-.sensor-card.lime .bar {
-  background: #8bd91b;
+.sensor-card:nth-child(1) .bar {
+  background: var(--cor-temperatura);
 }
 
-.sensor-bottom svg {
-  color: #087e76;
+.sensor-card:nth-child(2) .bar {
+  background: var(--cor-umidade-ar);
+}
+
+.sensor-card:nth-child(3) .bar {
+  background: var(--cor-luz);
+}
+
+.sensor-card:nth-child(4) .bar {
+  background: var(--cor-umidade-solo);
 }
 
 /* =========================
@@ -325,7 +397,6 @@ input {
   padding: 30px 45px;
   position: relative;
   transform: rotate(-1deg);
-
   background-image: url("./assets/fundo menssagem.png");
   background-size: 120% auto;
   background-position: center;
@@ -342,7 +413,6 @@ input {
   font-weight: 700;
 }
 
-
 /* =========================
    CALENDAR
 ========================= */
@@ -350,7 +420,6 @@ input {
 .calendar {
   background: rgba(241, 239, 232, 0.75);
   padding: 20px;
-
   position: relative;
   isolation: isolate;
 }
@@ -360,16 +429,15 @@ input {
   position: relative;
   isolation: isolate;
 }
+
 .calendar::before {
   content: "";
   position: absolute;
   inset: 0;
-
   background-image: url("./assets/Samambaia.png");
   background-repeat: repeat;
   background-size: 180px;
   background-position: center;
-
   opacity: 0.09;
   z-index: 0;
   pointer-events: none;
@@ -436,7 +504,6 @@ input {
 }
 
 /* Tooltip */
-
 .day-tooltip {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -503,7 +570,7 @@ input {
 }
 
 /* =========================
-   CHART
+   CHART / LEITURAS RECENTES
 ========================= */
 
 .readings {
@@ -584,19 +651,19 @@ input {
 }
 
 .bar-0 {
-  background: #087e76;
+  background: var(--cor-temperatura);
 }
 
 .bar-1 {
-  background: #21a98e;
+  background: var(--cor-umidade-ar);
 }
 
 .bar-2 {
-  background: #f4c518;
+  background: var(--cor-luz);
 }
 
 .bar-3 {
-  background: #8bd91b;
+  background: var(--cor-umidade-solo);
 }
 
 .x-axis {
@@ -633,19 +700,19 @@ input {
 }
 
 .legend-temperature {
-  background: #087e76;
+  background: var(--cor-temperatura);
 }
 
 .legend-air {
-  background: #21a98e;
+  background: var(--cor-umidade-ar);
 }
 
 .legend-light {
-  background: #f4c518;
+  background: var(--cor-luz);
 }
 
 .legend-soil {
-  background: #8bd91b;
+  background: var(--cor-umidade-solo);
 }
 
 /* =========================
